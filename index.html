@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snail Mail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css?v=2">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-paper-plane brand-icon"></i>
+                <h1 id="app-name-display">Snail Mail</h1>
+            </div>
+            
+
+
+            <div class="user-selector" style="margin-top: auto; margin-bottom: 24px;">
+                <h3>Logged in as</h3>
+                <div class="user-list" id="current-user-list">
+                    <!-- Users injected here -->
+                </div>
+            </div>
+
+            <button class="settings-btn" id="open-settings-btn">
+                <i class="fa-solid fa-gear"></i> Settings & Dev Tools
+            </button>
+        </aside>
+
+        <!-- Main Area -->
+        <main class="main-area">
+            <header class="main-header" id="main-header">
+                <h2 id="view-title">Inbox</h2>
+                <span class="status-indicator" id="status-indicator"></span>
+            </header>
+
+            <!-- List View -->
+            <div class="view-container" id="list-view">
+                <div class="email-list" id="email-list">
+                    <!-- List rows injected here -->
+                </div>
+            </div>
+
+            <!-- Read View -->
+            <div class="view-container" id="read-view" style="display: none;">
+                <div class="read-actions">
+                    <button class="icon-btn" id="read-back-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <div id="read-extra-actions"></div>
+                </div>
+                <div class="read-content">
+                    <div class="read-header">
+                        <div class="read-meta">
+                            <div class="read-avatar" id="read-avatar"></div>
+                            <div>
+                                <div class="read-sender" id="read-sender">Sender Name</div>
+                                <div class="read-address" id="read-address-meta">To: recipient@snail.local</div>
+                            </div>
+                        </div>
+                        <div class="read-date" id="read-date">Oct 10, 2023</div>
+                    </div>
+                    
+                    <div id="misdelivery-banner" style="display: none;"></div>
+
+                    <div class="read-body" id="read-body">
+                        <!-- Content injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compose View -->
+            <div class="view-container compose-container" id="compose-view" style="display: none;">
+                <div class="compose-header-fields">
+                    <div class="compose-field">
+                        <label for="compose-to">To:</label>
+                        <input type="text" id="compose-to" placeholder="e.g., bob@snail.local">
+                    </div>
+                </div>
+                
+                <div class="editor-toolbar" id="editor-toolbar">
+                    <button class="format-btn" data-command="bold" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                    <button class="format-btn" data-command="italic" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                    <button class="format-btn" data-command="underline" title="Underline"><i class="fa-solid fa-underline"></i></button>
+                    <div class="toolbar-divider"></div>
+                    <button class="format-btn" data-command="insertUnorderedList" title="Bullet List"><i class="fa-solid fa-list-ul"></i></button>
+                    <button class="format-btn" data-command="insertOrderedList" title="Numbered List"><i class="fa-solid fa-list-ol"></i></button>
+                </div>
+                
+                <div class="compose-body" id="compose-body" contenteditable="true" data-placeholder="Write your letter here..."></div>
+                
+                <div class="compose-actions">
+                    <div class="delivery-estimate" id="delivery-estimate">
+                        <i class="fa-solid fa-truck-fast"></i> Est. delivery: 2-5 days
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="icon-btn" id="compose-cancel-btn">Discard</button>
+                        <button class="send-btn" id="send-btn">
+                            <i class="fa-solid fa-stamp"></i> Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Action Button -->
+            <button class="fab-btn" id="fab-compose-btn" title="Compose">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="modal-overlay" id="settings-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2>Settings & Dev Tools</h2>
+                    <button class="close-btn" id="close-settings-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <section class="settings-group">
+                        <h3>App Settings</h3>
+                        <label>
+                            App Name:
+                            <input type="text" id="setting-app-name" value="Snail Mail">
+                        </label>
+                        <label>
+                            Theme Color:
+                            <input type="color" id="setting-theme-color" value="#4f46e5">
+                        </label>
+                    </section>
+
+                    <section class="settings-group">
+                        <h3>Snail Mail Simulation</h3>
+                        <label>
+                            Misdelivery Rate (%): <span id="misdelivery-rate-val">5%</span>
+                            <input type="range" id="setting-misdelivery-rate" min="0" max="100" value="5">
+                        </label>
+                        <div class="delay-settings">
+                            <label>
+                                Min Delay (days):
+                                <input type="number" id="setting-min-delay" min="0" max="30" value="2">
+                            </label>
+                            <label>
+                                Max Delay (days):
+                                <input type="number" id="setting-max-delay" min="0" max="30" value="5">
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="settings-group dev-tools">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Time Travel</h3>
+                        <p class="current-time">Simulated Time: <strong id="simulated-time-display"></strong></p>
+                        <div class="time-controls">
+                            <button class="time-btn" data-days="1">+1 Day</button>
+                            <button class="time-btn" data-days="3">+3 Days</button>
+                            <button class="time-btn" data-days="7">+1 Week</button>
+                            <button class="time-btn reset" id="reset-time-btn">Reset Time</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js?v=2"></script>
+</body>
+</html>
